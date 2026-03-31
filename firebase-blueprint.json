@@ -1,0 +1,45 @@
+{
+  "entities": {
+    "user": {
+      "title": "User Profile",
+      "description": "User profile information",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "description": "Firebase Auth UID" },
+        "displayName": { "type": "string", "description": "User's display name" },
+        "email": { "type": "string", "description": "User's email address" },
+        "photoURL": { "type": "string", "description": "User's profile picture URL" },
+        "isPremium": { "type": "boolean", "description": "Whether the user has a premium membership" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Account creation timestamp" }
+      },
+      "required": ["uid", "email"]
+    },
+    "idea": {
+      "title": "Idea/Innovation",
+      "description": "A digital product or innovation for sale",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "description": "Unique ID for the idea" },
+        "title": { "type": "string", "description": "Title of the idea" },
+        "description": { "type": "string", "description": "Detailed description" },
+        "price": { "type": "number", "description": "Price in USD" },
+        "category": { "type": "string", "enum": ["Tech", "Business", "Creative", "Innovation"], "description": "Category of the idea" },
+        "authorId": { "type": "string", "description": "UID of the seller" },
+        "authorName": { "type": "string", "description": "Name of the seller" },
+        "status": { "type": "string", "enum": ["active", "sold", "pending"], "description": "Current status" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "When it was posted" }
+      },
+      "required": ["title", "description", "price", "category", "authorId"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "user",
+      "description": "User profile documents"
+    },
+    "/ideas/{ideaId}": {
+      "schema": "idea",
+      "description": "Marketplace ideas"
+    }
+  }
+}
